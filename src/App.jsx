@@ -1,15 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Code2, BookOpen, Sparkles, Mail, Linkedin, Github, FileText, ChevronDown, ChevronUp, Briefcase, ExternalLink, Zap, Brain, Gamepad2, ShoppingCart, Bot } from 'lucide-react';
-import Timeline from '@mui/lab/Timeline';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import TimelineConnector from '@mui/lab/TimelineConnector';
-import TimelineContent from '@mui/lab/TimelineContent';
-import TimelineDot from '@mui/lab/TimelineDot';
-import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent';
+import { useState } from 'react';
+import { Code2, BookOpen, Mail, Linkedin, Github, FileText, ChevronDown, Briefcase, ExternalLink } from 'lucide-react';
 import './App.css';
-import Symbotic from './assets/Symbotic.jpeg'
+import MongoDB from './assets/MongoDB.png'
+import Symbotic from './assets/Symbotic.png'
 import UKG from './assets/UKG.png';
 import Microsoft from './assets/Microsoft.png';
 import UMass from './assets/UMass.png';
@@ -23,12 +16,39 @@ const tabs = [
 
 const projects = [
   {
+    name: 'AOC 2026',
+    description: "Advent of Code 2026 Challenge.",
+    tech: ['Python', 'Rust'],
+    url: 'https://github.com/neha-kotturu/aoc26',
+    category: 'Programming Challenges',
+  },
+  {
+    name: 'Security Risks in the Reuse of Agent Skills',
+    description: "MSR 2027 Mining Challenge using GitSkills dataset.",
+    tech: ['Python', 'YARA'],
+    url: 'https://github.com/neha-kotturu/msr-challenge',
+    category: 'Research',
+  },
+  {
+    name: 'Reinforcement Learning for Robotic Object Grasping and Placement',
+    description: 'RL agent to master robotic grasping and object manipulation across diverse 3D shapes.',
+    tech: ['Python'],
+    url: 'https://github.com/PhilipGe/CS690K_FinalProject',
+    category: 'Research',
+  },
+  {
+    name: 'AOC 2025',
+    description: "Advent of Code 2025 Challenge.",
+    tech: ['Python'],
+    url: 'https://github.com/neha-kotturu/aoc25',
+    category: 'Programming Challenges',
+  },
+  {
     name: 'Cavemanomics',
     description: 'Full-stack bartering site where users can trade items.',
     tech: ['React.js', 'Express.js', 'PostgreSQL', 'Supabase'],
     url: 'https://github.com/neha-kotturu/cavemanomics',
     category: 'Web App',
-    color: '#10b981'
   },
   {
     name: 'Squaredle Player',
@@ -36,7 +56,6 @@ const projects = [
     tech: ['Python', 'Selenium', 'BeautifulSoup'],
     url: "https://github.com/neha-kotturu/squaredle-player",
     category: 'Automation',
-    color: '#f59e0b'
   },
   {
     name: 'News Classification AI',
@@ -44,7 +63,6 @@ const projects = [
     tech: ['Python', 'LLMs', 'Microsoft Copilot'],
     url: "https://github.com/AI-Studio-News-Copilot/microsoft-news-copilot",
     category: 'AI/ML',
-    color: '#8b5cf6'
   },
   {
     name: 'Witchistry',
@@ -52,102 +70,88 @@ const projects = [
     tech: ['C#', 'Unity', 'ConvAI'],
     url: "https://github.com/neha-kotturu/witchistry",
     category: 'Game Dev',
-    color: '#ec4899'
-  },
-  {
-    name: 'My Pantry Tracker',
-    description: 'Full-stack inventory management application for tracking pantry items.',
-    tech: ['React.js', 'Next.js', 'Firebase'],
-    url: "https://github.com/neha-kotturu/my-pantry-tracker",
-    category: 'Web App',
-    color: '#3b82f6'
   },
 ];
 
 const experiences = [
   {
+    company: "MongoDB",
+    role: "SWE Intern",
+    period: "Jun 2026 - Aug 2026",
+    description: [
+      "Worked on search infrastructure in mongot, adding OpenTelemetry tracing across $search and $vectorSearch execution paths to investigate query latency.",
+      "Developed a Double Metaphone analyzer for phonetic search matching, allowing queries to match terms based on pronunciation rather than exact spelling.",
+      "Built performance-testing tooling to standardize index state and automate regression detection."
+    ],
+    logo: MongoDB,
+  },
+  {
     company: "Symbotic",
     role: "Co-op",
     period: "Jan 2026 - May 2026",
-    description: ["Incoming Spring Co-op at Wilmington HQ on the Breakpack Team"],
+    description: [
+      "Worked on Breakpack and Symmicro, debugging distributed service failures and restoring automated bot recovery workflows.",
+      "Built an orchestration tool consolidating four local services into one workflow, reducing setup and execution time by 92%.",
+      "Helped design the initial architecture and integration contracts for a new tote-planning module."
+    ],
     logo: Symbotic,
-    tags: ["Microservices", "APIs", "Warehouse Automation"]
   },
   {
     company: "UKG",
     role: "SWE Intern",
     period: "May 2025 - Aug 2025",
     description: [
-      "Expanded a scalable observability framework through Terraform, increasing monitoring coverage of critical services by over 65% and improving incident visibility",
-      "Designed global ELBs to improve traffic distribution across services, enabling high availability and reducing regional failover time",
-      "Developed a DNS-based pod redirection mechanism to route users to the appropriate pod based on company association, supporting multi-tenant infrastructure optimization"
+      "Expanded a Terraform-based observability platform, increasing critical microservice monitoring coverage by 65%.",
+      "Configured global GCP load balancers for multi-region traffic distribution, reducing regional failover time by 30%.",
+      "Developed DNS-based tenant routing to direct customers to isolated application pods, reducing misrouted traffic by 40%."
     ],
-    logo: UKG,
-    tags: ["Terraform", "Cloud Infrastructure", "Observability"]
+    logo: UKG
   },
   {
     company: "Microsoft",
     role: "AI Studio Intern",
     period: "Sept 2024 - Dec 2024",
     description: [
-      "Developed and fine-tuned ML models using text classification and LLMs to efficiently categorize news headlines and content descriptions with over 97% accuracy",
-      "Engineered the Microsoft Copilot app to create a custom agent for news summarization and classification"
+      "Experimented with text classification models and LLMs to categorize news content with over 97% accuracy.",
+      "Built a custom Microsoft Copilot agent for interactive news summarization and classification."
     ],
-    logo: Microsoft,
-    tags: ["AI/ML", "LLMs", "Copilot"]
+    logo: Microsoft
   },
   {
     company: "UMass IT Salesforce",
     role: "Salesforce Intern",
     period: "May 2024 - May 2025",
     description: [
-      "Resolved 300+ online support tickets from staff and faculty, delivering timely solutions",
-      "Built 7+ forms on FormAssembly with Salesforce integration for multiple departments, streamlining data collection processes",
-      "Wrote custom APEX script to import data from Boomi REST Service and SQL Database into Salesforce",
-      "Assisted with other projects and internal tools as needed"
+      "Developed custom Salesforce Flows and Apex classes to automate business processes and data integrations.",
+      "Built FormAssembly forms for university departments and resolved 300+ support requests from faculty and staff."
     ],
-    logo: UMass,
-    tags: ["Salesforce", "APEX", "FormAssembly"]
+    logo: UMass
   },
   {
     company: "UMass IT ESD",
     role: "Enterprise Applications Support Intern",
     period: "Feb 2024 - May 2024",
     description: [
-      "Enhanced SPIRE site reliability by performing rigorous manual testing of 140+ features after new patch releases",
-      "Contributed to the IT KnowledgeBase with 20+ articles containing detailed documentation and clearer support for SPIRE services",
-      "Reviewed and updated 200+ existing IT support articles",
-      "Created 7+ instructional videos using Camtasia and Audacity to support user training and improve knowledge dissemination"
+      "Performed regression testing across 140+ SPIRE features following software updates.",
+      "Improved internal documentation through 20+ new KnowledgeBase articles, 200+ revisions, and instructional videos."
     ],
-    logo: UMass,
-    tags: ["Testing", "Documentation", "Video Production"]
+    logo: UMass
   },
   {
     company: "UMass IT Service Desk",
     role: "Student Consultant I",
     period: "Oct 2023 - May 2024",
     description: [
-      "Provided in-person technical assistance to students, faculty, and alumni at UMass Amherst",
-      "Responded to and managed online tickets on ServiceNow",
-      "Took 250+ tickets and assisted with/resolved many more",
-      "Provided live online support to clients through Bomgar"
+      "Provided technical support to students, faculty, and alumni through in-person assistance, ServiceNow, and Bomgar.",
+      "Handled 250+ support tickets involving hardware, software, and account-related issues."
     ],
-    logo: UMass,
-    tags: ["Technical Support", "ServiceNow", "Customer Service"]
+    logo: UMass
   }
 ];
 
 export default function App() {
   const [tab, setTab] = useState('about');
   const [expandedExp, setExpandedExp] = useState(null);
-  const [hoveredExp, setHoveredExp] = useState(null);
-  
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
 
   const toggleExpand = (index) => {
     setExpandedExp(expandedExp === index ? null : index);
@@ -157,56 +161,55 @@ export default function App() {
     <main className="container">
       <div className="header-section">
         <h1 className="title">
-          <span className="gradient-text">Hey, I'm Neha</span> 👋
+          Hi, I'm Neha.
         </h1>
 
         <p className="subtitle">
-          Welcome to my sandbox!
+          MSCS @ UMass Amherst · Incoming SWE 2 @ MongoDB
         </p>
 
-        <div className="tabs">
+        <nav className="tabs" aria-label="Portfolio sections">
           {tabs.map((t) => (
             <button
               key={t.id}
+              type="button"
+              aria-current={tab === t.id ? 'page' : undefined}
               className={tab === t.id ? 'active' : ''}
               onClick={() => setTab(t.id)}>
               {t.icon} {t.label}
             </button>
           ))}
-        </div>
+        </nav>
       </div>
 
       <div className="content-section">
         {tab === 'about' && (
-          <div className="about">
+          <section className="about">
             <div className="about-content">
               <div className="about-text">
-                <div className="about-section">
+                <section className="about-section">
                   <h3>Education</h3>
-                  <p>🎓 UMass Amherst - MS in Computer Science (current)</p>
-                  <p>👩‍🎓 UMass Amherst - BS in Computer Science, Minor in Mathematics (graduated)</p>
-                  <p>🏆 Commonwealth Honors College Scholar</p>
-                </div>
+                  <p>MS in Computer Science with AI Concentration (current), UMass Amherst</p>
+                  <p>BS in Computer Science, minor in Mathematics, UMass Amherst</p>
+                </section>
 
-                <div className="about-section">
+                <section className="about-section">
                   <h3>Skills</h3>
                   <div className="skills-grid">
                     <div className="skill-category">
                       <h4>Languages</h4>
                       <div className="skill-blocks">
-                        {['Python', 'Java', 'C#', 'C', 'JavaScript', 'Typescript'].map((skill) => (
+                        {['Python', 'Java', 'C#', 'C', 'JavaScript', 'TypeScript'].map((skill) => (
                           <span key={skill} className="skill-block">
                             {skill}
                           </span>
                         ))}
                       </div>
                     </div>
-                  </div>
-                  <div className="about-section">
                     <div className="skill-category">
                       <h4>Web & Application Development</h4>
                       <div className="skill-blocks">
-                        {['HTML/CSS', 'React.js', 'Next.js', 'Express.js', 'Tailwind CSS', 'Rest APIs', 'Microservices'].map((skill) => (
+                        {['HTML/CSS', 'React.js', 'Next.js', 'Express.js', 'Tailwind CSS', 'REST APIs', 'Microservices'].map((skill) => (
                           <span key={skill} className="skill-block">
                             {skill}
                           </span>
@@ -216,7 +219,7 @@ export default function App() {
                     <div className="skill-category">
                       <h4>Tools</h4>
                       <div className="skill-blocks">
-                        {['Git', 'Terraform', 'Datadog', 'Salesforce', 'Google Cloud Platform', 'RabbitMQ', 'Microsoft SSMS', 'Visual Studio'].map((skill) => (
+                        {['Terraform', 'Datadog', 'Salesforce', 'Google Cloud Platform', 'RabbitMQ', 'Microsoft SSMS', 'OpenTelemetry'].map((skill) => (
                           <span key={skill} className="skill-block">
                             {skill}
                           </span>
@@ -226,7 +229,7 @@ export default function App() {
                     <div className="skill-category">
                       <h4>AI/ML</h4>
                       <div className="skill-blocks">
-                        {['PyTorch', 'TensorFlow', 'Scikit-Learn', 'LLMs', 'NLP', 'Computer Vision'].map((skill) => (
+                        {['PyTorch', 'TensorFlow', 'Scikit-Learn', 'NLP'].map((skill) => (
                           <span key={skill} className="skill-block">
                             {skill}
                           </span>
@@ -234,179 +237,90 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </section>
               </div>
             </div>
             <div className="contact-bar">
               <div className="contact-line"></div>
               <div className="contact-icons">
-                <a href="mailto:nekotturu@gmail.com" title="Email">
+                <a href="mailto:nekotturu@gmail.com" aria-label="Email">
                   <Mail size={20} />
                 </a>
-                <a href="https://www.linkedin.com/in/neha-kotturu" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                <a href="https://www.linkedin.com/in/neha-kotturu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <Linkedin size={20} />
                 </a>
-                <a href="https://github.com/neha-kotturu" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <a href="https://github.com/neha-kotturu" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <Github size={20} />
                 </a>
-                <a href={resumePdf} target="_blank" rel="noopener noreferrer" title="Resume">
+                <a href={resumePdf} target="_blank" rel="noopener noreferrer" aria-label="Resume">
                   <FileText size={20} />
                 </a>
               </div>
             </div>
-          </div>
+          </section>
         )}
 
         {tab === 'experience' && (
-          <div className="experience-section">
-            <Timeline position="right">
-              {experiences.map((exp, index) => (
-                <TimelineItem key={index}>
-                  <TimelineOppositeContent style={{ flex: 0.2 }} className="timeline-period-side">
-                    {exp.period}
-                  </TimelineOppositeContent>
-                  <TimelineSeparator>
-                    <div
-                      onMouseEnter={() => setHoveredExp(index)}
-                      onMouseLeave={() => setHoveredExp(null)}
-                      style={{ cursor: 'pointer' }}>
-                      <TimelineDot 
-                        sx={{
-                          bgcolor: hoveredExp === index ? '#3b82f6' : '#a855f7',
-                          width: 20,
-                          height: 20,
-                          border: `3px solid ${hoveredExp === index ? '#3b82f6' : '#a855f7'}`,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.3s ease',
-                        }}
-                      >
-                        <div style={{
-                          width: 8,
-                          height: 8,
-                          background: 'white',
-                          borderRadius: '50%'
-                        }} />
-                      </TimelineDot>
+          <section className="experience-section">
+            {experiences.map((exp, index) => (
+              <article className="experience-entry" key={exp.company}>
+                <p className="experience-date">{exp.period}</p>
+                <div className="experience-card">
+                  <div className="experience-header">
+                    <div className="company-logo">
+                      <img src={exp.logo} alt="" />
                     </div>
-                    {index < experiences.length - 1 && (
-                      <TimelineConnector 
-                        sx={{
-                          background: 'linear-gradient(to bottom, #a855f7, #3b82f6)',
-                          width: 4,
-                        }}
-                      />
-                    )}
-                  </TimelineSeparator>
-                  <TimelineContent>
-                    <div
-                      className={`experience-card ${expandedExp === index ? 'expanded' : ''}`}
-                      onMouseEnter={() => setHoveredExp(index)}
-                      onMouseLeave={() => setHoveredExp(null)}
-                      onClick={() => toggleExpand(index)}
-                      style={{ cursor: 'pointer' }}>
-                      
-                      <div className="experience-header">
-                        <div 
-                          className="company-logo"
-                          style={{ transition: 'transform 0.5s' }}>
-                          <img src={exp.logo} alt={`${exp.company} logo`} />
-                        </div>
-                        <div style={{ flex: 1 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <h3>{exp.company}</h3>
-                            <ChevronDown 
-                              size={20} 
-                              color="#a855f7" 
-                              style={{ 
-                                transform: expandedExp === index ? 'rotate(180deg)' : 'none',
-                                transition: 'transform 0.3s'
-                              }} 
-                            />
-                          </div>
-                          <div className="experience-subheader">
+                    <div className="experience-summary">
+                      <button
+                        type="button"
+                        className="experience-toggle"
+                        aria-expanded={expandedExp === index}
+                        onClick={() => toggleExpand(index)}>
+                        <span>
+                          <span className="experience-company">{exp.company}</span>
+                          <span className="experience-subheader">
                             <span className="experience-role">{exp.role}</span>
                             <span className="experience-period-mobile">{exp.period}</span>
-                          </div>
-                          {exp.tags && (
-                            <div className="experience-tags">
-                              {exp.tags.map((tag, i) => (
-                                <span 
-                                  key={i}
-                                  className="experience-tag"
-                                  style={{ transition: 'all 0.2s ease' }}>
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      {expandedExp === index && (
-                        <div className="experience-description">
-                          {Array.isArray(exp.description) ? (
-                            <ul>
-                              {exp.description.map((item, i) => (
-                                <li key={i}>
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <p>{exp.description}</p>
-                          )}
-                        </div>
-                      )}
+                          </span>
+                        </span>
+                        <ChevronDown size={18} aria-hidden="true" />
+                      </button>
                     </div>
-                  </TimelineContent>
-                </TimelineItem>
-              ))}
-            </Timeline>
-          </div>
+                  </div>
+                  {expandedExp === index && (
+                    <div className="experience-description">
+                      <ul>
+                        {exp.description.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </section>
         )}
 
         {tab === 'projects' && (
-          <div className="projects-showcase">
-            {projects.map((p, i) => (
-              <div
-                key={i}
-                className="project-card-enhanced"
-                onClick={() => window.open(p.url, '_blank')}
-                style={{ 
-                  cursor: 'pointer',
-                  '--accent-color': p.color
-                }}>
-                
-                <div className="project-glow" style={{ background: `radial-gradient(circle at center, ${p.color}40, transparent)` }}></div>
-                
-                <div className="project-category" style={{ backgroundColor: p.color }}>
-                  <Sparkles size={14} />
-                  <span>{p.category}</span>
-                </div>
-
-                <div className="project-header">
-                  <h3>{p.name}</h3>
-                </div>
-
-                <p className="project-description">{p.description}</p>
-
+          <section className="projects-showcase" aria-label="Projects">
+            {projects.map((project) => (
+              <a
+                key={project.name}
+                className="project-card"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer">
+                <span className="project-category">{project.category}</span>
+                <h3>{project.name}</h3>
+                <p className="project-description">{project.description}</p>
                 <div className="project-tech-stack">
-                  {p.tech.map((t, j) => (
-                    <span key={j} className="tech-pill">
-                      <Code2 size={12} />
-                      {t}
-                    </span>
+                  {project.tech.map((technology) => (
+                    <span key={technology} className="tech-pill">{technology}</span>
                   ))}
                 </div>
-
-                <div className="project-hover-indicator" style={{ backgroundColor: p.color }}>
-                  Click to view on GitHub
-                </div>
-              </div>
+                <span className="project-link">View project <ExternalLink size={15} aria-hidden="true" /></span>
+              </a>
             ))}
-          </div>
+          </section>
         )}
       </div>
     </main>
